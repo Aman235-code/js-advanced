@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazy Loading</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: white;
+            background-color: black;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .spacer {
+            height: 600px;
+        }
+
+        .lazy-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 30px 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .lazy-img.loaded {
+            opacity: 1;
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1>Lazy Loading images with Intersection Observer</h1>
+
+    <div class="container">
+        <p>Scroll down to see images load only when they enter the viewport</p>
+
+        <div class="spacer"></div>
+
+        <img data-src="1.png" class="lazy-img" alt="Image 1" srcset="">
+
+         <div class="spacer"></div>
+
+         <img data-src="2.png" class="lazy-img" alt="Image 2" srcset="">
+
+         <div class="spacer"></div>
+
+         <img data-src="1.png" class="lazy-img" alt="Image 3" srcset="">
+
+         <div class="spacer"></div>
+
+         <img data-src="2.png" class="lazy-img" alt="Image 4" srcset="">
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
